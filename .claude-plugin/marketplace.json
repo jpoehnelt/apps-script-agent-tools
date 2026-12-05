@@ -1,0 +1,17 @@
+{
+  "name": "myfunction",
+  "description": "Google Apps Script tools for AI coding agents from myFunction.",
+  "owner": {
+    "name": "Benchcut Logic",
+    "url": "https://myfunction.dev"
+  },
+  "plugins": [
+    {
+      "name": "apps-script",
+      "source": "./plugins/apps-script",
+      "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error before Claude hands you the code.",
+      "category": "development",
+      "tags": ["google-apps-script", "apps-script", "gas", "clasp", "mcp"]
+    }
+  ]
+}
