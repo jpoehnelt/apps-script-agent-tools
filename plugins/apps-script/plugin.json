@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apps-script",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error, unknown method, and missing scope before your agent hands you the code.",
   "author": {
     "name": "Benchcut Logic",
     "url": "https://benchcutlogic.com"
   },
   "homepage": "https://myfunction.dev/apps-script-mcp",
-  "repository": "https://github.com/benchcutlogic/apps-script-agent-tools",
+  "repository": "https://github.com/jpoehnelt/apps-script-agent-tools",
   "license": "MIT",
   "keywords": ["google-apps-script", "apps-script", "gas", "clasp", "mcp", "type-check"],
   "extensions": {

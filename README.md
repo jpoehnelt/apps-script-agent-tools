@@ -14,7 +14,7 @@ The plugin adds the server and the skill together.
 1. Add the marketplace:
 
    ```
-   /plugin marketplace add benchcutlogic/apps-script-agent-tools
+   /plugin marketplace add jpoehnelt/apps-script-agent-tools
    ```
 
 2. Install the plugin:
@@ -34,7 +34,7 @@ The plugin adds the server and the skill together.
 1. Add the marketplace:
 
    ```
-   codex plugin marketplace add benchcutlogic/apps-script-agent-tools
+   codex plugin marketplace add jpoehnelt/apps-script-agent-tools
    ```
 
 2. In Codex, enter `/plugins` and install **myFunction for Google Apps Script**.
@@ -67,7 +67,7 @@ The plugin adds the server and the skill together.
 1. Install the plugin:
 
    ```
-   agy plugin install https://github.com/benchcutlogic/apps-script-agent-tools
+   agy plugin install https://github.com/jpoehnelt/apps-script-agent-tools
    ```
 
 2. Run `/mcp`, select the `apps-script_myfunction` server, and choose Authenticate to sign in with your Google account.
