@@ -1,0 +1,12 @@
+{
+  "name": "myfunction",
+  "interface": { "displayName": "myFunction" },
+  "plugins": [
+    {
+      "name": "apps-script",
+      "source": { "source": "local", "path": "./plugins/apps-script" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

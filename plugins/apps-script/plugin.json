@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apps-script",
+  "version": "0.2.0",
+  "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error before your agent hands you the code.",
+  "author": {
+    "name": "Benchcut Logic",
+    "url": "https://benchcutlogic.com"
+  },
+  "homepage": "https://myfunction.dev/apps-script-mcp",
+  "repository": "https://github.com/benchcutlogic/apps-script-agent-tools",
+  "keywords": ["google-apps-script", "apps-script", "gas", "clasp", "mcp", "type-check"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "myFunction for Google Apps Script",
+        "shortDescription": "Type-check Apps Script and fix every error",
+        "longDescription": "Type-check Google Apps Script with the myFunction MCP server and fix every error before your agent hands you the code. It checks code against declarations generated from the Apps Script runtime and reports type errors, unknown methods, missing OAuth scopes, trigger mistakes, manifest problems, and HtmlService page errors, each with a fix when one exists.",
+        "developerName": "Benchcut Logic",
+        "websiteURL": "https://myfunction.dev/apps-script-mcp",
+        "privacyPolicyURL": "https://myfunction.dev/privacy",
+        "termsOfServiceURL": "https://myfunction.dev/terms",
+        "defaultPrompt": ["Check this Apps Script project with myFunction and fix every error."],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
