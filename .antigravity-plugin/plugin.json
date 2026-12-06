@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "apps-script",
   "displayName": "myFunction for Google Apps Script",
-  "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error, unknown method, and missing scope before your agent hands you the code.",
-  "version": "0.2.3",
+  "description": "Type-check Google Apps Script and get suggested fixes for errors, unknown methods, and missing OAuth scopes.",
+  "version": "0.2.4",
   "logo": "plugins/apps-script/assets/icon.png",
   "author": {
     "name": "Benchcut Logic",
@@ -14,7 +14,7 @@
   "license": "MIT",
   "keywords": ["google-apps-script", "apps-script", "gas", "clasp", "mcp", "type-check"],
   "suggestedPrompts": [
-    "Check this Apps Script project with myFunction and fix every error.",
+    "Check this Apps Script project and fix the errors you find.",
     "Write a time-driven trigger that emails a daily summary, then check it."
   ],
   "skills": ["./plugins/apps-script/skills"]

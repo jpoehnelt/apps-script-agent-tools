@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apps-script",
-  "version": "0.2.3",
-  "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error, unknown method, and missing scope before your agent hands you the code.",
+  "version": "0.2.4",
+  "description": "Type-check Google Apps Script and get suggested fixes for errors, unknown methods, and missing OAuth scopes.",
   "author": {
     "name": "Benchcut Logic",
     "url": "https://benchcutlogic.com"
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "myFunction for Apps Script",
         "shortDescription": "Type-check and fix Apps Script",
-        "longDescription": "Type-check Google Apps Script with the myFunction MCP server and fix every error before your agent hands you the code. It checks code against declarations generated from the Apps Script runtime and reports type errors, unknown methods, missing OAuth scopes, trigger mistakes, manifest problems, and HtmlService page errors, each with a fix when one exists.",
+        "longDescription": "Check Google Apps Script against type declarations from the Apps Script runtime. myFunction reports type errors, unknown methods, missing OAuth scopes, trigger mistakes, and problems in manifests and HtmlService pages. It points to the affected code and suggests a fix when one is available.",
         "developerName": "Benchcut Logic",
         "category": "Productivity",
         "capabilities": ["Type-check Apps Script", "Suggest fixes for errors"],
@@ -24,7 +24,7 @@
         "supportURL": "https://myfunction.dev/about#support",
         "privacyPolicyURL": "https://myfunction.dev/privacy",
         "termsOfServiceURL": "https://myfunction.dev/terms",
-        "defaultPrompt": ["Check this Apps Script project with myFunction and fix every error."],
+        "defaultPrompt": ["Check this Apps Script project and fix the errors you find."],
         "brandColor": "#0C7A4D",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
@@ -65,7 +65,7 @@
           ],
           "negative": [
             {
-              "description": "Not Apps Script",
+              "description": "Python request",
               "prompt": "Write a Python script that reads a CSV file and prints the average of the second column."
             },
             {
