@@ -1,6 +1,6 @@
 {
   "name": "apps-script",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "myFunction for Google Apps Script",
   "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error before Claude hands you the code.",
   "author": {

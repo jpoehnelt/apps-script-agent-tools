@@ -20,7 +20,9 @@ If the project is written in TypeScript or another language compiled before `cla
 
 1. Call `gas_diagnostics` once with `files` set to a map of every collected file name to its contents, `applyFixes: "safe"`, and `minCategory: "warning"`. For a single snippet with no project, pass `code` instead of `files`.
 2. If the result returns patched `files`, write each changed file back to disk.
-3. Fix each remaining error by hand. When a diagnostic has a fix marked `preferred: true`, apply that fix. A diagnostic with `causedBy` clears when its root diagnostic is fixed, so fix the root first.
+3. Fix each remaining error. A diagnostic with `causedBy` clears when its root diagnostic is fixed, so fix the root first. When a diagnostic offers `fixes`, start from the one marked `preferred: true`:
+   - Apply a fix with `safety: "safe"` as it is.
+   - A fix with `safety: "review"` can change what the script does, even when it is preferred. Read its `guidance`, and apply it only when it matches what the script is meant to do. Otherwise fix the code by hand, or ask the user which behavior they want.
 4. Call `gas_diagnostics` again with the updated files. Repeat until `ok` is `true` (no errors).
 
 For a compiled project, the next build overwrites the output folder, so a fix made there is lost:
