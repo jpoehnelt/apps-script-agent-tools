@@ -9,7 +9,7 @@
     {
       "name": "apps-script",
       "source": "./plugins/apps-script",
-      "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error before Claude hands you the code.",
+      "description": "Type-check Google Apps Script and get suggested fixes for errors, unknown methods, and missing OAuth scopes.",
       "category": "development",
       "tags": ["google-apps-script", "apps-script", "gas", "clasp", "mcp"]
     }

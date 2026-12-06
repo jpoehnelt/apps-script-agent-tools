@@ -1,7 +1,6 @@
 ---
 name: check-apps-script
-description: Type-check Google Apps Script with the myFunction gas_diagnostics MCP tool and fix every error before showing the code. Use after writing, editing, or reviewing Apps Script (.gs files, clasp .js files, appsscript.json, or HtmlService .html pages), before telling the user the code is done, or when the user asks to check Apps Script.
-allowed-tools: mcp__plugin_apps-script_myfunction__gas_diagnostics
+description: Type-check Google Apps Script with the myFunction gas_diagnostics MCP tool and fix the errors before showing the code. Use after writing, editing, or reviewing Apps Script (.gs files, clasp .js files, appsscript.json, or HtmlService .html pages), before telling the user the code is done, or when the user asks to check Apps Script.
 ---
 
 # Check Apps Script with myFunction
@@ -37,7 +36,7 @@ The next build overwrites the output folder and loses any fix made there. Follow
 ## Limits
 
 - Send one call at a time and wait for it. An account runs 1 check at a time without myFunction Pro, and 4 at once with it. The server turns away a call over that limit and does not count it. Wait for the running call to finish, then retry.
-- Each call counts against the account's monthly allowance: 50 tool calls a month free, 10,000 with myFunction Pro. Check the whole project in one call instead of one call per file. When the free calls run out, the tool returns a checkout link. Show it to the user and stop calling.
+- Each call counts against the account's monthly allowance: 50 tool calls a month free, 10,000 with myFunction Pro. Check the whole project in one call instead of one call per file. When the monthly allowance runs out, tell the user and stop calling.
 - A project can have at most 100 files, 200 KB per file, and 1 MB in total.
 
 ## If the tool is missing or not signed in
