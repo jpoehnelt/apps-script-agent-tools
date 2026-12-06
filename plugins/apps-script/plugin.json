@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apps-script",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error, unknown method, and missing scope before your agent hands you the code.",
   "author": {
     "name": "Benchcut Logic",
@@ -14,18 +14,70 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "myFunction for Google Apps Script",
-        "shortDescription": "Type-check Apps Script and fix every error",
+        "displayName": "myFunction for Apps Script",
+        "shortDescription": "Type-check and fix Apps Script",
         "longDescription": "Type-check Google Apps Script with the myFunction MCP server and fix every error before your agent hands you the code. It checks code against declarations generated from the Apps Script runtime and reports type errors, unknown methods, missing OAuth scopes, trigger mistakes, manifest problems, and HtmlService page errors, each with a fix when one exists.",
         "developerName": "Benchcut Logic",
         "category": "Productivity",
+        "capabilities": ["Type-check Apps Script", "Suggest fixes for errors"],
         "websiteURL": "https://myfunction.dev/apps-script-mcp",
+        "supportURL": "https://myfunction.dev/about#support",
         "privacyPolicyURL": "https://myfunction.dev/privacy",
         "termsOfServiceURL": "https://myfunction.dev/terms",
         "defaultPrompt": ["Check this Apps Script project with myFunction and fix every error."],
         "brandColor": "#0C7A4D",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Catch a data shape error before the script runs",
+              "prompt": "Check this Apps Script before I run it. Code.gs:\nfunction writeHeader() {\n  const sheet = SpreadsheetApp.getActiveSheet();\n  sheet.getRange(1, 1, 1, 2).setValues(['Name', 'Email']);\n}",
+              "tools_triggered": "gas_diagnostics",
+              "expected_behavior": "Calls gas_diagnostics with Code.gs. The tool reports that setValues() needs a 2D array and that the data does not match the range. The assistant changes the argument to [['Name', 'Email']] and checks again until no errors remain."
+            },
+            {
+              "description": "Resolve a function across project files",
+              "prompt": "My Apps Script project has three files. Code.gs: function run() { Logger.log(sumColumn(2)); }\nUtil.gs: function sumColumn(col) { const values = SpreadsheetApp.getActiveSheet().getDataRange().getValues(); return values.reduce((s, row) => s + Number(row[col - 1]), 0); }\nOther.gs: function report() { Logger.log(sumColums(3)); }\nFind and fix any errors.",
+              "tools_triggered": "gas_diagnostics",
+              "expected_behavior": "Sends all three files in one call. The tool finds sumColumn across files, reports only the misspelled sumColums in Other.gs, and attaches a safe fix to rename it to sumColumn. The assistant applies the fix and checks again."
+            },
+            {
+              "description": "Find missing OAuth scopes in the manifest",
+              "prompt": "Check this project. Code.gs: function digest() { GmailApp.sendEmail(Session.getActiveUser().getEmail(), 'Digest', 'Done'); }\nappsscript.json: {\"timeZone\": \"America/Denver\", \"runtimeVersion\": \"V8\", \"oauthScopes\": [\"https://www.googleapis.com/auth/spreadsheets\"]}",
+              "tools_triggered": "gas_diagnostics",
+              "expected_behavior": "Reports that GmailApp.sendEmail() and Session.getActiveUser() need scopes that oauthScopes does not list, that the spreadsheets scope is unused, and that MailApp can send with a narrower scope. The fixes are marked review, so the assistant explains them and asks before changing the scopes."
+            },
+            {
+              "description": "Check an HtmlService page against server functions",
+              "prompt": "Check my web app. Code.gs: function doGet() { return HtmlService.createHtmlOutputFromFile('Index'); } function getRows() { return SpreadsheetApp.getActiveSheet().getDataRange().getValues(); }\nIndex.html: <script>google.script.run.withSuccessHandler(show).getRowz(); function show(r) { document.body.textContent = String(r.length); }</script>",
+              "tools_triggered": "gas_diagnostics",
+              "expected_behavior": "Reports that no server function named getRowz exists and suggests getRows, and that the call has no failure handler. The assistant fixes the call name, adds withFailureHandler, and checks again."
+            },
+            {
+              "description": "Check newly written code before showing it",
+              "prompt": "Write an Apps Script function that installs a daily 8 AM trigger to email me a summary.",
+              "tools_triggered": "gas_diagnostics",
+              "expected_behavior": "Writes the trigger and email functions, calls gas_diagnostics with the code before answering, and shows the code once the tool returns ok: true with no errors."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Not Apps Script",
+              "prompt": "Write a Python script that reads a CSV file and prints the average of the second column."
+            },
+            {
+              "description": "Running a script",
+              "prompt": "Run the sendDigest function in my Apps Script project and tell me who it emailed."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Translate this sentence into Spanish: The meeting moved to Thursday."
+            }
+          ]
+        }
       }
     }
   }
