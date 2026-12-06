@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "myfunction": { "url": "https://api.myfunction.dev/mcp" }
+  }
+}

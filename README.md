@@ -62,21 +62,15 @@ To add only the skill, copy the [`check-apps-script`](plugins/apps-script/skills
 
 ## Antigravity
 
-The plugin adds the server and the skill together. Antigravity installs it from a local folder.
+The plugin adds the server and the skill together.
 
-1. Clone this repository:
-
-   ```
-   git clone https://github.com/benchcutlogic/apps-script-agent-tools
-   ```
-
-2. Install the plugin:
+1. Install the plugin:
 
    ```
-   agy plugin install ./apps-script-agent-tools/plugins/apps-script
+   agy plugin install https://github.com/benchcutlogic/apps-script-agent-tools
    ```
 
-3. Run `/mcp`, select the `apps-script_myfunction` server, and choose Authenticate to sign in with your Google account.
+2. Run `/mcp`, select the `apps-script_myfunction` server, and choose Authenticate to sign in with your Google account.
 
 To add only the server:
 
@@ -127,6 +121,10 @@ The check is static. It does not run your script, so it cannot catch authorizati
 ## Limits and pricing
 
 Each Google account gets 50 free tool calls a month and runs 1 check at a time. [myFunction Pro](https://myfunction.dev/pricing) includes 10,000 tool calls a month and runs 4 checks at once. A project can hold up to 100 files, 200 KB per file, and 1 MB in total.
+
+## License
+
+[MIT](LICENSE)
 
 ## Support
 
