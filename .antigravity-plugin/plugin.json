@@ -3,14 +3,14 @@
   "name": "apps-script",
   "displayName": "myFunction for Google Apps Script",
   "description": "Type-check Google Apps Script with the myFunction MCP server and fix every error, unknown method, and missing scope before your agent hands you the code.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "logo": "plugins/apps-script/assets/icon.png",
   "author": {
     "name": "Benchcut Logic",
     "url": "https://benchcutlogic.com"
   },
   "homepage": "https://myfunction.dev/apps-script-mcp",
-  "repository": "https://github.com/benchcutlogic/apps-script-agent-tools",
+  "repository": "https://github.com/jpoehnelt/apps-script-agent-tools",
   "license": "MIT",
   "keywords": ["google-apps-script", "apps-script", "gas", "clasp", "mcp", "type-check"],
   "suggestedPrompts": [
